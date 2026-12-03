@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyTube</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#0f0f0f;color:white}
+header{display:flex;align-items:center;padding:10px 15px;gap:12px;position:sticky;top:0;background:#0f0f0f}
+.logo{font-size:22px;font-weight:900;white-space:nowrap} .logo span{color:red}
+input{flex:1;padding:10px 15px;border-radius:20px;border:1px solid #555;background:transparent;color:white;outline:none}
+button{padding:9px 16px;border-radius:20px;border:none;background:#272727;color:white;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:15px}
+.card{cursor:pointer} .card img{width:100%;border-radius:12px}
+.card h3{font-size:15px;margin:8px 0 3px} .card p{font-size:13px;color:#aaa;margin:0}
+#player{display:none;padding:15px} #player video{width:100%;border-radius:12px}
+#uploadBox{display:none;padding:15px;border:1px dashed red;margin:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">▶ My<span>Tube</span></div>
+<input id="search" placeholder="Search..." oninput="filter()">
+<button onclick="filter()">Search</button>
+<button onclick="showUpload()" style="background:red">+ Upload</button>
+</header>
+<div id="uploadBox">
+<h3>Upload Apni Video</h3>
+<input id="vTitle" placeholder="Video ka Title"><br><br>
+<input type="file" id="fileInput" accept="video/*"><br><br>
+<button onclick="uploadVideo()" style="background:red">Upload Karo</button>
+</div>
+<div id="player">
+<button onclick="back()">← Back</button><br><br>
+<video id="vid" controls autoplay></video>
+<h2 id="vtitle"></h2><p id="vchannel"></p>
+<button onclick="like()">👍 Like <span id="likeCount">0</span></button>
+<button onclick="subscribe()" id="subBtn">Subscribe</button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+let videos=[
+{title:"Pakistan vs India - Best Highlights",channel:"Cricket World • 1.2M views",img:"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",src:"https://www.w3schools.com/html/mov_bbb.mp4",likes:1250},
+{title:"Learn HTML in 10 Minutes",channel:"Hassan Dev • 500K views",img:"https://i.ytimg.com/vi/UB1O30fR-EE/hqdefault.jpg",src:"https://www.w3schools.com/html/movie.mp4",likes:890},
+{title:"Funny Moments in School",channel:"Funny Hub • 2M views",img:"https://i.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg",src:"https://www.w3schools.com/html/mov_bbb.mp4",likes:3200},
+{title:"How to Earn Money Online",channel:"Hassanwebdv • 100K views",img:"https://i.ytimg.com/vi/eKFTSSKCzWA/hqdefault.jpg",src:"https://www.w3schools.com/html/movie.mp4",likes:450},
+{title:"Beautiful Naat",channel:"Islamic Channel • 800K views",img:"https://i.ytimg.com/vi/2Vv-BfVoq4g/hqdefault.jpg",src:"https://www.w3schools.com/html/mov_bbb.mp4",likes:2100},
+{title:"Free Fire Best Gameplay",channel:"Gaming Boy • 3M views",img:"https://i.ytimg.com/vi/kXYiU_JCYtU/hqdefault.jpg",src:"https://www.w3schools.com/html/movie.mp4",likes:5600},
+];
+let current=-1;
+function show(list){
+ document.getElementById('grid').innerHTML=list.map(v=>`<div class="card" onclick="play(${videos.indexOf(v)})"><img src="${v.img}"><h3>${v.title}</h3><p>${v.channel}</p></div>`).join('');
+}
+function filter(){let q=document.getElementById('search').value.toLowerCase();show(videos.filter(v=>v.title.toLowerCase().includes(q)))}
+function play(i){current=i;document.getElementById('grid').style.display='none';document.getElementById('player').style.display='block';document.getElementById('vid').src=videos[i].src;document.getElementById('vtitle').innerText=videos[i].title;document.getElementById('vchannel').innerText=videos[i].channel;document.getElementById('likeCount').innerText=videos[i].likes;}
+function back(){document.getElementById('player').style.display='none';document.getElementById('grid').style.display='grid';document.getElementById('vid').pause();show(videos);}
+function like(){videos[current].likes++;document.getElementById('likeCount').innerText=videos[current].likes;}
+function subscribe(){document.getElementById('subBtn').innerText='Subscribed ✓';}
+function showUpload(){let x=document.getElementById('uploadBox');x.style.display=x.style.display=='block'?'none':'block';}
+function uploadVideo(){let t=document.getElementById('vTitle').value||'Meri New Video';let f=document.getElementById('fileInput').files[0];if(!f){alert('Pehle video select karo!');return;}let url=URL.createObjectURL(f);videos.unshift({title:t,channel:"Hassanwebdv • Just now",img:"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",src:url,likes:0});show(videos);document.getElementById('uploadBox').style.display='none';alert('Upload Ho Gayi!');}
+show(videos);
+</script>
+</body>
+</html>
